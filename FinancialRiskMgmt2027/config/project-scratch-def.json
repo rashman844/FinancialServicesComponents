@@ -1,5 +1,10 @@
 {
-  "orgName": "roryashman company",
-  "edition": "Developer",
-  "features": []
+    "orgName": "RJA Financial Risk Rating",
+    "edition": "Developer",
+    "features": ["PersonAccounts"],
+    "settings": {
+        "lightningExperienceSettings": {
+            "enableS1DesktopEnabled": true
+        }
+    }
 }

@@ -1,0 +1,142 @@
+{
+  "type": "lightning__agentforceWidget",
+  "contentBody": {
+    "widgetBody": {
+      "definition": "tile/widget",
+      "children": [
+        {
+          "definition": "tile/column",
+          "attributes": {
+            "gap": "md",
+            "align": "stretch"
+          },
+          "children": [
+            {
+              "definition": "tile/text",
+              "attributes": {
+                "text": "{!$attrs.accountName}",
+                "variant": "caption",
+                "color": "muted"
+              }
+            },
+            {
+              "definition": "tile/text",
+              "attributes": {
+                "text": "Financial Spreading",
+                "variant": "h2",
+                "weight": "semibold"
+              }
+            },
+            {
+              "definition": "tile/text",
+              "meta": {
+                "if": "{!$attrs.message}"
+              },
+              "attributes": {
+                "text": "{!$attrs.message}",
+                "color": "muted"
+              }
+            },
+            {
+              "definition": "tile/row",
+              "attributes": {
+                "gap": "sm",
+                "isWrapped": true
+              },
+              "meta": {
+                "forEach": "{!$attrs.metrics}",
+                "forItem": "Item"
+              },
+              "children": [
+                {
+                  "definition": "tile/column",
+                  "attributes": {
+                    "gap": "xs",
+                    "align": "start",
+                    "width": "md"
+                  },
+                  "children": [
+                    {
+                      "definition": "tile/container",
+                      "attributes": {
+                        "label": "{!$Item.label}"
+                      },
+                      "children": [
+                        {
+                          "definition": "tile/text",
+                          "attributes": {
+                            "text": "{!$Item.label}",
+                            "variant": "caption",
+                            "color": "muted"
+                          }
+                        },
+                        {
+                          "definition": "tile/text",
+                          "attributes": {
+                            "text": "{!$Item.value}",
+                            "variant": "h3",
+                            "weight": "semibold"
+                          }
+                        },
+                        {
+                          "definition": "tile/text",
+                          "attributes": {
+                            "text": "{!$Item.trend}",
+                            "variant": "caption",
+                            "color": "muted"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "definition": "tile/table",
+              "attributes": {
+                "caption": "Financial ratios by fiscal year compared with the industry average",
+                "appearance": "striped",
+                "size": "sm",
+                "isStickyHeader": true,
+                "columns": [
+                  {
+                    "key": "section",
+                    "header": "Section",
+                    "align": "left"
+                  },
+                  {
+                    "key": "ratio",
+                    "header": "Ratio",
+                    "align": "left"
+                  },
+                  {
+                    "key": "benchmark",
+                    "header": "Industry avg",
+                    "align": "right"
+                  },
+                  {
+                    "key": "year1",
+                    "header": "{!$attrs.fiscalYear1}",
+                    "align": "right"
+                  },
+                  {
+                    "key": "year2",
+                    "header": "{!$attrs.fiscalYear2}",
+                    "align": "right"
+                  },
+                  {
+                    "key": "year3",
+                    "header": "{!$attrs.fiscalYear3}",
+                    "align": "right"
+                  }
+                ],
+                "rows": "{!$attrs.rows}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

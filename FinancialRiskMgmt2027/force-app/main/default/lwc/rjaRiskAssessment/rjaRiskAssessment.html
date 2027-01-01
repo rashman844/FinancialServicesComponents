@@ -1,0 +1,164 @@
+<template>
+    <lightning-card title="Risk assessment" icon-name="standard:default">
+        <div class="slds-is-relative slds-var-p-horizontal_medium">
+            <template lwc:if={showSpinner}>
+                <lightning-spinner alternative-text="Working" size="small"></lightning-spinner>
+            </template>
+
+            <p class="intro">Choose a likelihood and impact, then select Set Rating to save them to the Party Profile.</p>
+
+            <template lwc:if={hasError}>
+                <div class="slds-var-m-top_small slds-text-color_error" role="alert">{errorMessage}</div>
+            </template>
+
+            <template lwc:if={showDefaultMatrixWarning}>
+                <div class="slds-scoped-notification slds-media slds-media_center slds-theme_warning matrix-warning slds-var-m-top_small" role="status">
+                    <div class="slds-media__figure">
+                        <lightning-icon icon-name="utility:warning" size="x-small" alternative-text="Warning"></lightning-icon>
+                    </div>
+                    <div class="slds-media__body">
+                        <p>The Financial Risk Rating Matrix could not be read, so built-in default ratings are being used. Ask an administrator to check the decision matrix.</p>
+                    </div>
+                </div>
+            </template>
+
+            <template lwc:if={summaryEnabled}>
+                <section class="summary" aria-labelledby="summary-heading">
+                    <div class="summary-header">
+                        <h2 id="summary-heading" class="slds-text-heading_small">AI risk summary</h2>
+                        <lightning-button
+                            label="Generate summary"
+                            icon-name="utility:einstein"
+                            onclick={handleGenerateSummary}
+                            disabled={isBusy}
+                        ></lightning-button>
+                    </div>
+                    <p lwc:if={hasSummary} class="summary-text">{summaryText}</p>
+                    <p lwc:else class="summary-text">No summary yet. Select Generate summary to create one.</p>
+                </section>
+            </template>
+
+            <section class="panel inputs" aria-labelledby="inputs-heading">
+                <div class="inputs-header">
+                    <h2 id="inputs-heading" class="slds-text-heading_small">Assessment inputs</h2>
+                    <div class={ratingClass} aria-live="polite" aria-atomic="true">
+                        <span>Current rating</span>
+                        <strong>{rating}</strong>
+                    </div>
+                </div>
+                <div class="controls">
+                    <lightning-combobox
+                        name="likelihood"
+                        label="Risk Likelihood"
+                        value={likelihoodValue}
+                        options={likelihoodOptions}
+                        onchange={handleLikelihoodChange}
+                    ></lightning-combobox>
+                    <lightning-combobox
+                        name="impact"
+                        label="Risk Impact"
+                        value={impactValue}
+                        options={impactOptions}
+                        onchange={handleImpactChange}
+                    ></lightning-combobox>
+                    <lightning-button
+                        class="set-rating"
+                        variant="brand"
+                        label="Set Rating"
+                        onclick={handleSetRating}
+                        disabled={setRatingDisabled}
+                    ></lightning-button>
+                </div>
+                <span role="status" class="slds-assistive-text">{statusMessage}</span>
+            </section>
+
+            <template lwc:if={showChangeNotice}>
+                <div class="slds-scoped-notification slds-media slds-theme_warning change-notice slds-var-m-top_small" role="status">
+                    <div class="slds-media__figure">
+                        <lightning-icon icon-name="utility:warning" size="x-small" alternative-text="Warning"></lightning-icon>
+                    </div>
+                    <div class="slds-media__body">
+                        <p>
+                            <span class="change-heading">Risk Rating changed by {changedBy} on</span>&nbsp;<lightning-formatted-date-time
+                                value={changedAt}
+                                year="numeric"
+                                month="short"
+                                day="2-digit"
+                                hour="2-digit"
+                                minute="2-digit"
+                            ></lightning-formatted-date-time>
+                        </p>
+                        <ul class="change-list">
+                            <template for:each={changeItems} for:item="item">
+                                <li key={item.key}>
+                                    {item.label}:&nbsp;<strong>Original:</strong>&nbsp;{item.original}<template lwc:if={item.changed}>&nbsp;-&nbsp;<strong>Current:</strong>&nbsp;{item.current}</template>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                    <div class="slds-media__figure slds-media__figure_reverse">
+                        <lightning-button label="Revert to original values" onclick={handleRevert} disabled={isBusy}></lightning-button>
+                    </div>
+                </div>
+            </template>
+
+            <template lwc:if={hasMatrix}>
+                <section class="panel matrix-panel" aria-labelledby="matrix-heading">
+                    <div class="matrix-heading">
+                        <h2 id="matrix-heading" class="slds-text-heading_small">Risk heat map</h2>
+                        <p>Ratings for each likelihood and impact combination.</p>
+                    </div>
+                    <table>
+                        <caption class="slds-assistive-text">
+                            Risk ratings by likelihood and impact. The saved assessment is outlined.
+                        </caption>
+                        <colgroup>
+                            <col class="axis-col" />
+                            <col class="label-col" />
+                            <col span="5" />
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <td colspan="2"></td>
+                                <th colspan="5" scope="colgroup" class="axis-title">Impact</th>
+                            </tr>
+                            <tr>
+                                <td colspan="2"></td>
+                                <template for:each={impactColumns} for:item="column">
+                                    <th key={column} scope="col">{column}</th>
+                                </template>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={rows} for:item="row">
+                                <tr key={row.likelihood}>
+                                    <th lwc:if={row.first} rowspan="5" scope="rowgroup" class="axis-title likelihood-axis">
+                                        <span>Likelihood</span>
+                                    </th>
+                                    <th scope="row" class="row-label">{row.likelihood}</th>
+                                    <template for:each={row.cells} for:item="cell">
+                                        <td key={cell.impact} class={cell.className}>
+                                            <span lwc:if={cell.active} class="slds-assistive-text">Saved assessment: </span>
+                                            <span>{cell.rating}</span>
+                                        </td>
+                                    </template>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                    <footer class="legend">
+                        <ul aria-label="Risk rating legend">
+                            <template for:each={legend} for:item="band">
+                                <li key={band.label}>
+                                    <span class={band.swatch} aria-hidden="true"></span>
+                                    <strong>{band.label}</strong>
+                                </li>
+                            </template>
+                        </ul>
+                        <span><span class="current-key" aria-hidden="true"></span>Saved assessment</span>
+                    </footer>
+                </section>
+            </template>
+        </div>
+    </lightning-card>
+</template>

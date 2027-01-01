@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>rja_bypasstriggers</name>
+    </customPermissions>
+    <description>Assign only to integration or data-load users. Skips the Financial Report trigger logic (duplicate fiscal year check and calculation sync).</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>LabsRJAFSBypass</label>
+</PermissionSet>

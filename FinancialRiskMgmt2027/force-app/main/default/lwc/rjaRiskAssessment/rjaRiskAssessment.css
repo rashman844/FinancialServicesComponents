@@ -1,0 +1,183 @@
+/*
+ * SLDS 2: sizes, spacing, colours and radii use global styling hooks (--slds-g-*) with
+ * the fall back after the comma. Buttons, inputs, notifications and the spinner are base
+ * components / SLDS blueprints, so they pick up the org theme (including dark mode).
+ * The five risk bands are semantic colours with no SLDS equivalent, so they are defined
+ * once as component-level properties and always paired with dark text.
+ */
+:host {
+    display: block;
+    --rja-tone-low: #d9efd0;
+    --rja-tone-low-med: #fff4b8;
+    --rja-tone-medium: #e8b9b4;
+    --rja-tone-med-high: #fbd2a6;
+    --rja-tone-high: #f5a79d;
+    --rja-tone-none: var(--slds-g-color-neutral-base-95, #f3f3f3);
+    --rja-tone-text: #181818;
+    --rja-focus: var(--slds-g-color-brand-base-50, #0176d3);
+}
+
+.intro,
+.matrix-heading p {
+    color: var(--slds-g-color-neutral-base-30, #5c5c5c);
+}
+
+.change-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.panel,
+.summary {
+    margin-top: var(--slds-g-spacing-3, 0.75rem);
+    border: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-base-1, #c9c9c9);
+    border-radius: var(--slds-g-radius-border-3, 0.5rem);
+    background: var(--slds-g-color-surface-container-1, #fff);
+}
+
+.summary {
+    padding: var(--slds-g-spacing-3, 0.75rem);
+}
+
+.summary-header,
+.inputs-header,
+.matrix-heading,
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--slds-g-spacing-2, 0.5rem) var(--slds-g-spacing-4, 1rem);
+}
+
+.summary-text {
+    margin-top: var(--slds-g-spacing-2, 0.5rem);
+    white-space: pre-wrap;
+}
+
+.inputs,
+.matrix-heading,
+.legend {
+    padding: var(--slds-g-spacing-3, 0.75rem);
+}
+
+.controls {
+    display: grid;
+    align-items: end;
+    gap: var(--slds-g-spacing-3, 0.75rem);
+    margin-top: var(--slds-g-spacing-3, 0.75rem);
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 40em) {
+    .controls {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    }
+}
+
+/* Rating pill, colour comes from the tone-* class. */
+.rating {
+    display: inline-flex;
+    gap: var(--slds-g-spacing-2, 0.5rem);
+    align-items: center;
+    padding: var(--slds-g-spacing-1, 0.25rem) var(--slds-g-spacing-3, 0.75rem);
+    border-radius: var(--slds-g-radius-border-3, 0.5rem);
+    color: var(--rja-tone-text);
+}
+
+.tone-low { background: var(--rja-tone-low); }
+.tone-low-med { background: var(--rja-tone-low-med); }
+.tone-medium { background: var(--rja-tone-medium); }
+.tone-med-high { background: var(--rja-tone-med-high); }
+.tone-high { background: var(--rja-tone-high); }
+.tone-none { background: var(--rja-tone-none); }
+
+.matrix-heading {
+    border-bottom: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-border-base-1, #c9c9c9);
+}
+
+/* Cells are separated by a surface-coloured border instead of table spacing. */
+.matrix-panel {
+    display: grid;
+}
+
+table {
+    justify-self: stretch;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: center;
+}
+
+.axis-title {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: var(--slds-g-font-weight-7, 700);
+    color: var(--slds-g-color-neutral-base-30, #5c5c5c);
+}
+
+/* Width 0 + nowrap makes these columns shrink to their content. */
+.axis-col,
+.label-col {
+    width: 0;
+}
+
+.likelihood-axis {
+    padding: 0;
+    vertical-align: middle;
+}
+
+.likelihood-axis span {
+    display: inline-block;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+}
+
+.row-label {
+    padding: 0 var(--slds-g-spacing-2, 0.5rem) 0 0;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.cell {
+    position: relative;
+    padding: var(--slds-g-spacing-3, 0.75rem);
+    border: var(--slds-g-sizing-border-2, 2px) solid var(--slds-g-color-surface-container-1, #fff);
+    border-radius: var(--slds-g-radius-border-2, 0.25rem);
+    background-clip: padding-box;
+    color: var(--rja-tone-text);
+    font-weight: var(--slds-g-font-weight-6, 600);
+    text-align: center;
+    vertical-align: middle;
+}
+
+thead th[scope='col'] {
+    text-align: center;
+}
+
+.cell.active {
+    outline: var(--slds-g-sizing-border-3, 3px) solid var(--rja-focus);
+    outline-offset: calc(-1 * var(--slds-g-sizing-border-3, 3px));
+}
+
+.legend ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--slds-g-spacing-1, 0.25rem) var(--slds-g-spacing-3, 0.75rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.swatch,
+.current-key {
+    display: inline-block;
+    width: var(--slds-g-sizing-4, 0.75rem);
+    height: var(--slds-g-sizing-4, 0.75rem);
+    margin-right: var(--slds-g-spacing-1, 0.25rem);
+    border-radius: var(--slds-g-radius-border-circle, 50%);
+}
+
+.current-key {
+    border: var(--slds-g-sizing-border-2, 2px) solid var(--rja-focus);
+}

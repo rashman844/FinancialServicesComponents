@@ -1,0 +1,163 @@
+<template>
+    <article class="slds-card slds-p-around_medium spread" lang={langAttr} role="region" aria-label={labels.rja_fs_title}>
+        <header class="slds-grid slds-wrap slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium">
+            <div class="slds-m-bottom_x-small">
+                <p class="slds-text-title_caps slds-text-color_weak">{eyebrow}</p>
+                <h2 class="slds-text-heading_large">{labels.rja_fs_title}</h2>
+                <p class="slds-text-color_weak">{labels.rja_fs_subtitle}</p>
+            </div>
+            <div class="slds-grid slds-wrap slds-m-bottom_x-small">
+                <lightning-button class="slds-m-right_x-small" label={labels.rja_fs_export} title={labels.rja_fs_export_help} aria-label={labels.rja_fs_export} icon-name="utility:download" onclick={exportSpread}></lightning-button>
+                <lightning-button variant="brand" label={labels.rja_fs_upload} title={labels.rja_fs_upload_help} aria-expanded={uploadExpanded} icon-name="utility:upload" onclick={toggleUpload}></lightning-button>
+            </div>
+            <a data-export hidden></a>
+        </header>
+
+        <div class="slds-box slds-theme_default slds-m-bottom_medium" hidden={uploadHidden}>
+            <div class="slds-grid slds-grid_vertical-align-center">
+                <p class="slds-text-color_weak">{uploadDestination} {labels.rja_fs_upload_formats}</p>
+                <lightning-helptext class="slds-m-left_xx-small" content={labels.rja_fs_upload_help} alternative-text={labels.rja_fs_help}></lightning-helptext>
+            </div>
+            <lightning-file-upload class="slds-m-top_x-small" label={labels.rja_fs_upload_choose} name="financialReport" accept={acceptedReportFormats} record-id={recordId} onuploadfinished={handleUploadFinished}></lightning-file-upload>
+            <p role="status" aria-live="polite" class="slds-text-color_success slds-m-top_x-small">{uploadStatus}</p>
+        </div>
+
+        <template lwc:if={hasError}>
+            <p class="slds-text-color_error" role="alert">{errorMessage}</p>
+        </template>
+        <template lwc:if={noData}>
+            <p class="slds-text-color_weak" role="status">{labels.rja_fs_nodata}</p>
+        </template>
+
+        <section aria-label={labels.rja_fs_keymetrics} hidden={noData}>
+            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_x-small">
+                <div class="slds-grid slds-grid_vertical-align-center">
+                    <h3 class="slds-text-heading_medium">{labels.rja_fs_keymetrics}</h3>
+                    <lightning-helptext class="slds-m-left_xx-small" content={labels.rja_fs_keymetrics_help} alternative-text={labels.rja_fs_help}></lightning-helptext>
+                </div>
+                <span class="slds-text-color_weak" aria-live="polite">{yearLabel}</span>
+            </div>
+            <div class="metrics">
+                <template for:each={metricCards} for:item="metric">
+                    <div key={metric.id} class="slds-box slds-theme_default" role="group" aria-label={metric.ariaLabel}>
+                        <div class="slds-media slds-media_center">
+                            <div class="slds-media__figure">
+                                <lightning-icon icon-name={metric.icon} size="x-small"></lightning-icon>
+                            </div>
+                            <div class="slds-media__body">
+                                <h4 class="slds-text-title slds-truncate" title={metric.label}>{metric.label}</h4>
+                            </div>
+                        </div>
+                        <p class="slds-text-heading_large slds-truncate slds-m-top_x-small number" title={metric.value}>{metric.value}</p>
+                        <p class={metric.trendClass}>{metric.trend}</p>
+                    </div>
+                </template>
+            </div>
+        </section>
+
+        <template lwc:if={hasData}>
+        <div class="metrics-spacer" style="height: 1rem;" aria-hidden="true"></div>
+        <div>
+        <lightning-card icon-name="utility:topic2">
+            <div slot="title" class="slds-grid slds-grid_vertical-align-center">
+                <h3 class="slds-text-heading_medium">{labels.rja_fs_ratios}</h3>
+                <lightning-helptext class="slds-m-left_xx-small" content={labels.rja_fs_ratios_help} alternative-text={labels.rja_fs_help}></lightning-helptext>
+            </div>
+            <div slot="actions" class="slds-grid slds-wrap slds-grid_vertical-align-center" role="group" aria-label={labels.rja_fs_fiscalyears}>
+                <span class="slds-text-title slds-m-right_xx-small">{labels.rja_fs_fiscalyears}</span>
+                <lightning-helptext class="slds-m-right_x-small" content={labels.rja_fs_fiscalyears_help} alternative-text={labels.rja_fs_help}></lightning-helptext>
+                <div class="slds-button-group">
+                    <template for:each={yearButtons} for:item="item">
+                        <button key={item.id} type="button" class={item.className} data-id={item.id} onclick={toggleYear} aria-pressed={item.pressed} aria-label={item.ariaLabel}>
+                            <span aria-hidden="true">{item.symbol}</span>&nbsp;{item.year}
+                        </button>
+                    </template>
+                </div>
+            </div>
+            <div class="slds-card__body_inner">
+                <p class="slds-text-color_weak slds-m-bottom_small">{labels.rja_fs_ratios_sub}</p>
+                <ul class="slds-grid slds-wrap slds-m-bottom_small" aria-label={labels.rja_fs_legend}>
+                    <template for:each={comparisonLegend} for:item="item">
+                        <li key={item.status} class="slds-grid slds-grid_vertical-align-center slds-m-right_medium">
+                            <span class={item.badgeClass} aria-hidden="true">{item.symbol}</span>
+                            <span class="slds-text-color_weak slds-m-left_xx-small">{item.label}</span>
+                        </li>
+                    </template>
+                </ul>
+            </div>
+            <div class="slds-scrollable_x" role="region" aria-label={labels.rja_fs_table_region} tabindex="0">
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                    <caption class="slds-assistive-text">{labels.rja_fs_table_caption}</caption>
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th scope="col"><div class="slds-truncate">{labels.rja_fs_col_ratio}</div></th>
+                            <th scope="col" class="slds-text-align_right"><div class="slds-truncate">{labels.rja_fs_col_benchmark}</div></th>
+                            <template for:each={columnHeaders} for:item="column">
+                                <th key={column.id} scope="col" class={column.className}><div class="slds-truncate">{column.label}</div></th>
+                            </template>
+                        </tr>
+                    </thead>
+                    <template for:each={sectionGroups} for:item="section">
+                        <tbody key={section.id}>
+                            <tr>
+                                <th scope="rowgroup" colspan={columnCount} class="slds-theme_shade slds-p-around_none">
+                                    <button type="button" class="slds-button slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-size_1-of-1 slds-p-horizontal_small slds-p-vertical_x-small" data-section={section.id} aria-expanded={section.expanded} aria-label={section.ariaLabel} onclick={toggleSection}>
+                                        <span class="slds-text-title_bold">{section.label} <span class="slds-badge slds-m-left_xx-small" aria-hidden="true">{section.count}</span></span>
+                                        <lightning-icon icon-name={section.chevron} size="xx-small"></lightning-icon>
+                                    </button>
+                                </th>
+                            </tr>
+                            <template lwc:if={section.open}>
+                                <template for:each={section.rows} for:item="row">
+                                    <tr key={row.id}>
+                                        <th scope="row" class="slds-p-left_large"><div class="slds-truncate slds-text-body_regular" title={row.label}>{row.label}</div></th>
+                                        <td class="slds-text-align_right slds-text-color_weak number">{row.benchmark}</td>
+                                        <template for:each={row.cells} for:item="cell">
+                                            <td key={cell.id} class={cell.className}>
+                                                <span class={cell.badgeClass}><span aria-hidden="true">{cell.symbol}</span> {cell.value}<span class="slds-assistive-text">, {cell.comparisonLabel}</span></span>
+                                            </td>
+                                        </template>
+                                    </tr>
+                                </template>
+                            </template>
+                        </tbody>
+                    </template>
+                </table>
+            </div>
+            <div slot="footer" class="slds-grid slds-wrap slds-grid_align-spread slds-grid_vertical-align-center">
+                <p class="slds-text-color_weak">{labels.rja_fs_footer}</p>
+                <lightning-button variant="base" label={expandLabel} onclick={toggleAll}></lightning-button>
+            </div>
+        </lightning-card>
+        </div>
+        </template>
+
+        <div class="slds-m-top_large">
+        <lightning-card icon-name="standard:file">
+            <div slot="title" class="slds-grid slds-grid_vertical-align-center">
+                <h3 class="slds-text-heading_medium">{labels.rja_fs_sources}</h3>
+                <lightning-helptext class="slds-m-left_xx-small" content={labels.rja_fs_sources_help} alternative-text={labels.rja_fs_help}></lightning-helptext>
+            </div>
+            <div class="slds-card__body_inner">
+                <p class="slds-text-color_weak">{labels.rja_fs_sources_desc}</p>
+            </div>
+            <template lwc:if={noFiles}>
+                <div class="slds-card__body_inner"><p class="slds-text-color_weak" role="status">{labels.rja_fs_sources_none}</p></div>
+            </template>
+            <ul class="slds-has-dividers_top-space">
+                <template for:each={sourceDocuments} for:item="doc">
+                    <li key={doc.id} class="slds-item">
+                        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                            <div class="slds-media slds-media_center">
+                                <div class="slds-media__figure"><lightning-icon icon-name="doctype:pdf" size="small" alternative-text={labels.rja_fs_file_icon}></lightning-icon></div>
+                                <div class="slds-media__body"><strong>{doc.name}</strong><p class="slds-text-color_weak">{doc.detail}</p></div>
+                            </div>
+                            <lightning-button variant="base" label={labels.rja_fs_open_file} title={doc.label} aria-label={doc.label} data-id={doc.id} onclick={openReport}></lightning-button>
+                        </div>
+                    </li>
+                </template>
+            </ul>
+        </lightning-card>
+        </div>
+    </article>
+</template>

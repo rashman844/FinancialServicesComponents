@@ -1,0 +1,14 @@
+{
+    "name": "financial-risk-management-2027",
+    "private": true,
+    "version": "1.0.0",
+    "description": "Financial Risk Rating - LWC, Apex, permission set, flow and decision matrix for Party Profile",
+    "scripts": {
+        "test:unit": "sfdx-lwc-jest",
+        "test:unit:coverage": "sfdx-lwc-jest --coverage"
+    },
+    "devDependencies": {
+        "@lwc/eslint-plugin-lwc": "^2.0.0",
+        "@salesforce/sfdx-lwc-jest": "^7.0.0"
+    }
+}

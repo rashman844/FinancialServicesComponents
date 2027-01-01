@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Translations xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customLabels>
+        <label>Analyse des états financiers</label>
+        <name>rja_fs_title</name>
+    </customLabels>
+    <customLabels>
+        <label>Comparez la performance financière d’un exercice à l’autre.</label>
+        <name>rja_fs_subtitle</name>
+    </customLabels>
+    <customLabels>
+        <label>ANALYSE DES ÉTATS FINANCIERS</label>
+        <name>rja_fs_default_eyebrow</name>
+    </customLabels>
+    <customLabels>
+        <label>Exporter en CSV</label>
+        <name>rja_fs_export</name>
+    </customLabels>
+    <customLabels>
+        <label>Télécharge les indicateurs clés et le tableau des ratios des exercices affichés dans un fichier CSV.</label>
+        <name>rja_fs_export_help</name>
+    </customLabels>
+    <customLabels>
+        <label>Téléverser un rapport financier</label>
+        <name>rja_fs_upload</name>
+    </customLabels>
+    <customLabels>
+        <label>Téléversez un rapport financier au format PDF. Il est enregistré dans les fichiers de ce compte, _FinRep est ajouté au nom du fichier et les chiffres de chaque exercice qu’il contient sont extraits automatiquement.</label>
+        <name>rja_fs_upload_help</name>
+    </customLabels>
+    <customLabels>
+        <label>Les rapports sont enregistrés dans Salesforce Files et liés à cet enregistrement.</label>
+        <name>rja_fs_upload_dest_record</name>
+    </customLabels>
+    <customLabels>
+        <label>Les rapports sont enregistrés dans vos fichiers Salesforce privés.</label>
+        <name>rja_fs_upload_dest_private</name>
+    </customLabels>
+    <customLabels>
+        <label>Formats acceptés : PDF, Excel et CSV.</label>
+        <name>rja_fs_upload_formats</name>
+    </customLabels>
+    <customLabels>
+        <label>Choisir un rapport financier</label>
+        <name>rja_fs_upload_choose</name>
+    </customLabels>
+    <customLabels>
+        <label>{0} enregistré dans Salesforce Files. Les valeurs sont en cours d’extraction ; actualisez la page dans un instant et le fichier apparaîtra sous Documents sources.</label>
+        <name>rja_fs_upload_ok</name>
+    </customLabels>
+    <customLabels>
+        <label>Le fichier a été enregistré dans Salesforce Files mais n’a pas pu être renommé avec le suffixe _FinRep.</label>
+        <name>rja_fs_upload_err</name>
+    </customLabels>
+    <customLabels>
+        <label>Aucun calcul d’analyse financière actif n’a été trouvé pour ce compte.</label>
+        <name>rja_fs_nodata</name>
+    </customLabels>
+    <customLabels>
+        <label>Impossible de charger les données d’analyse financière.</label>
+        <name>rja_fs_error_load</name>
+    </customLabels>
+    <customLabels>
+        <label>Indicateurs clés</label>
+        <name>rja_fs_keymetrics</name>
+    </customLabels>
+    <customLabels>
+        <label>Chiffres clés du dernier exercice sélectionné, comparés à l’exercice actif précédent.</label>
+        <name>rja_fs_keymetrics_help</name>
+    </customLabels>
+    <customLabels>
+        <label>Exercice {0}</label>
+        <name>rja_fs_fy_label</name>
+    </customLabels>
+    <customLabels>
+        <label>Aucun exercice sélectionné</label>
+        <name>rja_fs_no_year</name>
+    </customLabels>
+    <customLabels>
+        <label>Ex. {0}</label>
+        <name>rja_fs_fy</name>
+    </customLabels>
+    <customLabels>
+        <label>Revenu total</label>
+        <name>rja_metric_revenue</name>
+    </customLabels>
+    <customLabels>
+        <label>Marge BAIIA</label>
+        <name>rja_metric_ebitda</name>
+    </customLabels>
+    <customLabels>
+        <label>Ratio de liquidité générale</label>
+        <name>rja_metric_current</name>
+    </customLabels>
+    <customLabels>
+        <label>Couverture du service de la dette</label>
+        <name>rja_metric_dscr</name>
+    </customLabels>
+    <customLabels>
+        <label>Aucun exercice précédent</label>
+        <name>rja_trend_none</name>
+    </customLabels>
+    <customLabels>
+        <label>Sélectionnez un exercice</label>
+        <name>rja_trend_select</name>
+    </customLabels>
+    <customLabels>
+        <label>{0} par rapport à l’ex. {1}</label>
+        <name>rja_trend_vs</name>
+    </customLabels>
+    <customLabels>
+        <label>{0} : {1}, {2}</label>
+        <name>rja_trend_card_aria</name>
+    </customLabels>
+    <customLabels>
+        <label>pp</label>
+        <name>rja_unit_pp</name>
+    </customLabels>
+    <customLabels>
+        <label>jours</label>
+        <name>rja_unit_days</name>
+    </customLabels>
+    <customLabels>
+        <label>k</label>
+        <name>rja_unit_k</name>
+    </customLabels>
+    <customLabels>
+        <label>M</label>
+        <name>rja_unit_m</name>
+    </customLabels>
+    <customLabels>
+        <label>Md</label>
+        <name>rja_unit_b</name>
+    </customLabels>
+    <customLabels>
+        <label>Bn</label>
+        <name>rja_unit_t</name>
+    </customLabels>
+    <customLabels>
+        <label>Ratios financiers</label>
+        <name>rja_fs_ratios</name>
+    </customLabels>
+    <customLabels>
+        <label>Ratios calculés à partir des rapports financiers de chaque exercice actif. Le badge compare chaque valeur à la moyenne du secteur : au-dessus, égale ou en dessous.</label>
+        <name>rja_fs_ratios_help</name>
+    </customLabels>
+    <customLabels>
+        <label>Performance annuelle par rapport aux références du secteur.</label>
+        <name>rja_fs_ratios_sub</name>
+    </customLabels>
+    <customLabels>
+        <label>Exercices</label>
+        <name>rja_fs_fiscalyears</name>
+    </customLabels>
+    <customLabels>
+        <label>Sélectionnez les exercices affichés en colonnes. Seuls les calculs actifs sont listés.</label>
+        <name>rja_fs_fiscalyears_help</name>
+    </customLabels>
+    <customLabels>
+        <label>Exercice {0}</label>
+        <name>rja_fs_year_aria</name>
+    </customLabels>
+    <customLabels>
+        <label>Légende de comparaison avec la moyenne du secteur</label>
+        <name>rja_fs_legend</name>
+    </customLabels>
+    <customLabels>
+        <label>Au-dessus de la moyenne</label>
+        <name>rja_cmp_above</name>
+    </customLabels>
+    <customLabels>
+        <label>Égal à la moyenne</label>
+        <name>rja_cmp_equal</name>
+    </customLabels>
+    <customLabels>
+        <label>En dessous de la moyenne</label>
+        <name>rja_cmp_below</name>
+    </customLabels>
+    <customLabels>
+        <label>Comparaison indisponible</label>
+        <name>rja_cmp_unavailable</name>
+    </customLabels>
+    <customLabels>
+        <label>Ratio financier</label>
+        <name>rja_fs_col_ratio</name>
+    </customLabels>
+    <customLabels>
+        <label>Moy. secteur</label>
+        <name>rja_fs_col_benchmark</name>
+    </customLabels>
+    <customLabels>
+        <label>Section</label>
+        <name>rja_fs_col_section</name>
+    </customLabels>
+    <customLabels>
+        <label>Valeur</label>
+        <name>rja_fs_col_value</name>
+    </customLabels>
+    <customLabels>
+        <label>Tendance</label>
+        <name>rja_fs_col_trend</name>
+    </customLabels>
+    <customLabels>
+        <label>Ratios financiers par section, moyenne du secteur et exercices sélectionnés</label>
+        <name>rja_fs_table_caption</name>
+    </customLabels>
+    <customLabels>
+        <label>Tableau de comparaison des ratios financiers</label>
+        <name>rja_fs_table_region</name>
+    </customLabels>
+    <customLabels>
+        <label>{0}, {1} ratios</label>
+        <name>rja_fs_section_aria</name>
+    </customLabels>
+    <customLabels>
+        <label>Développer toutes les sections</label>
+        <name>rja_fs_expand_all</name>
+    </customLabels>
+    <customLabels>
+        <label>Réduire toutes les sections</label>
+        <name>rja_fs_collapse_all</name>
+    </customLabels>
+    <customLabels>
+        <label>Les moyennes du secteur sont gérées dans le type de métadonnées personnalisé Moyenne du secteur.</label>
+        <name>rja_fs_footer</name>
+    </customLabels>
+    <customLabels>
+        <label>Rentabilité</label>
+        <name>rja_section_profitability</name>
+    </customLabels>
+    <customLabels>
+        <label>Liquidité</label>
+        <name>rja_section_liquidity</name>
+    </customLabels>
+    <customLabels>
+        <label>Endettement et couverture</label>
+        <name>rja_section_leverage</name>
+    </customLabels>
+    <customLabels>
+        <label>Efficacité opérationnelle</label>
+        <name>rja_section_efficiency</name>
+    </customLabels>
+    <customLabels>
+        <label>Flux de trésorerie</label>
+        <name>rja_section_cashflow</name>
+    </customLabels>
+    <customLabels>
+        <label>Marge brute</label>
+        <name>rja_ratio_gross</name>
+    </customLabels>
+    <customLabels>
+        <label>Marge BAIIA</label>
+        <name>rja_ratio_ebitda</name>
+    </customLabels>
+    <customLabels>
+        <label>Marge d’exploitation</label>
+        <name>rja_ratio_operating</name>
+    </customLabels>
+    <customLabels>
+        <label>Marge nette</label>
+        <name>rja_ratio_net</name>
+    </customLabels>
+    <customLabels>
+        <label>Rendement de l’actif (ROA)</label>
+        <name>rja_ratio_roa</name>
+    </customLabels>
+    <customLabels>
+        <label>Rendement des capitaux propres (ROE)</label>
+        <name>rja_ratio_roe</name>
+    </customLabels>
+    <customLabels>
+        <label>Ratio de liquidité générale</label>
+        <name>rja_ratio_current</name>
+    </customLabels>
+    <customLabels>
+        <label>Ratio de liquidité immédiate</label>
+        <name>rja_ratio_quick</name>
+    </customLabels>
+    <customLabels>
+        <label>Ratio de trésorerie</label>
+        <name>rja_ratio_cash</name>
+    </customLabels>
+    <customLabels>
+        <label>Fonds de roulement net / Revenus</label>
+        <name>rja_ratio_workingcapital</name>
+    </customLabels>
+    <customLabels>
+        <label>Dette / Capitaux propres</label>
+        <name>rja_ratio_de</name>
+    </customLabels>
+    <customLabels>
+        <label>Dette / Actif</label>
+        <name>rja_ratio_da</name>
+    </customLabels>
+    <customLabels>
+        <label>Dette / BAIIA</label>
+        <name>rja_ratio_debtebitda</name>
+    </customLabels>
+    <customLabels>
+        <label>Couverture des intérêts (BAII / Intérêts)</label>
+        <name>rja_ratio_interest</name>
+    </customLabels>
+    <customLabels>
+        <label>Couverture du service de la dette (BAIIA / Service de la dette)</label>
+        <name>rja_ratio_dscr</name>
+    </customLabels>
+    <customLabels>
+        <label>Rotation de l’actif</label>
+        <name>rja_ratio_assets</name>
+    </customLabels>
+    <customLabels>
+        <label>Rotation des stocks</label>
+        <name>rja_ratio_inv</name>
+    </customLabels>
+    <customLabels>
+        <label>Délai d’écoulement des stocks</label>
+        <name>rja_ratio_invdays</name>
+    </customLabels>
+    <customLabels>
+        <label>Délai moyen de recouvrement</label>
+        <name>rja_ratio_dso</name>
+    </customLabels>
+    <customLabels>
+        <label>Marge de flux de trésorerie d’exploitation</label>
+        <name>rja_ratio_ocf</name>
+    </customLabels>
+    <customLabels>
+        <label>Marge de flux de trésorerie disponible</label>
+        <name>rja_ratio_fcf</name>
+    </customLabels>
+    <customLabels>
+        <label>Flux de trésorerie d’exploitation / Dette</label>
+        <name>rja_ratio_ocfdebt</name>
+    </customLabels>
+    <customLabels>
+        <label>Documents sources</label>
+        <name>rja_fs_sources</name>
+    </customLabels>
+    <customLabels>
+        <label>Les fichiers de rapports financiers téléversés dont les valeurs de chaque exercice ont été extraites.</label>
+        <name>rja_fs_sources_help</name>
+    </customLabels>
+    <customLabels>
+        <label>Fichiers de rapports financiers dont les valeurs de chaque exercice ont été extraites.</label>
+        <name>rja_fs_sources_desc</name>
+    </customLabels>
+    <customLabels>
+        <label>Aucun fichier source enregistré pour l’instant. Téléversez un rapport financier et les valeurs extraites y seront liées ici.</label>
+        <name>rja_fs_sources_none</name>
+    </customLabels>
+    <customLabels>
+        <label>Ouvrir le fichier</label>
+        <name>rja_fs_open_file</name>
+    </customLabels>
+    <customLabels>
+        <label>Ouvrir {0}</label>
+        <name>rja_fs_open_file_aria</name>
+    </customLabels>
+    <customLabels>
+        <label>Téléversé le {0}</label>
+        <name>rja_fs_uploaded</name>
+    </customLabels>
+    <customLabels>
+        <label>Fichier PDF</label>
+        <name>rja_fs_file_icon</name>
+    </customLabels>
+    <customLabels>
+        <label>Aide</label>
+        <name>rja_fs_help</name>
+    </customLabels>
+    <customLabels>
+        <label>Échec de l’extraction du rapport financier</label>
+        <name>rja_notif_title</name>
+    </customLabels>
+    <customLabels>
+        <label>L’extraction du fichier {0} a échoué : {1}</label>
+        <name>rja_notif_body</name>
+    </customLabels>
+</Translations>

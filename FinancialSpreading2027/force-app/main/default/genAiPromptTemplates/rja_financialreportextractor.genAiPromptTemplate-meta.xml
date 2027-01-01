@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>kOU5BK7DEG/YYzf4MX1EjLuZ95P+3M3MRaWSiI+C9vg=_2</activeVersionIdentifier>
+    <description>Extracts the Financial Report inputs for every fiscal year found in an uploaded _FinRep file and returns them as JSON for rja_finreportextractor.</description>
+    <developerName>rja_financialreportextractor</developerName>
+    <masterLabel>Financial Report Extractor</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are an expert financial analyst AI agent. Extract the figures needed for financial spreading from the corporate annual report or financial statements in the attached file.
+
+File Input: {{Input.rja_file.Id}}
+
+### Instructions
+1. Locate the consolidated financial statements: statement of income, statement of financial position (balance sheet) and statement of cash flows.
+2. The file may cover several fiscal years (for example a current and a prior-year column, or a multi-year summary). Return ONE object per fiscal year, using the fiscal year as the separator between objects. Include every fiscal year for which an income statement or balance sheet figure is printed, newest first.
+3. Copy figures exactly as printed, in the statements&apos; own units. Do NOT convert currencies or do arithmetic. Report the printed scale once per fiscal year in &quot;unitMultiplier&quot;: 1 if figures are in units, 1000 if in thousands, 1000000 if in millions, 1000000000 if in billions.
+4. Costs, interest expense, capital expenditure and repayments are returned as positive numbers. Use null for any figure that is not printed and cannot be read from the file. Never invent a value.
+5. &quot;fiscalYear&quot; is the four-digit year of the period end (for example 2025). &quot;periodEnd&quot; is the period end date as YYYY-MM-DD, or null.
+6. Prior-balance fields (&quot;priorTotalAssets&quot;, &quot;priorTotalEquity&quot;, &quot;priorInventory&quot;, &quot;priorReceivables&quot;) are the opening balances, that is the same balance sheet items at the end of the previous fiscal year as printed in the comparative column. Use null if there is no comparative.
+7. &quot;totalDebt&quot; is all interest-bearing borrowings (current plus non-current, including lease liabilities if printed as borrowings). &quot;principalPayments&quot; is the repayment of borrowings in the cash flow statement.
+8. &quot;ebitda&quot; only if EBITDA is printed; otherwise null and supply &quot;depreciationAndAmortization&quot; so it can be derived.
+
+### Output
+Return ONLY a JSON array, no markdown, no code fences, no commentary. Each element has exactly these keys:
+fiscalYear, periodEnd, unitMultiplier, revenue, costOfGoodsSold, ebitda, operatingIncome, depreciationAndAmortization, netIncome, currentAssets, currentLiabilities, inventory, cash, receivables, totalAssets, totalEquity, totalDebt, interestExpense, principalPayments, operatingCashFlow, capitalExpenditures, priorTotalAssets, priorTotalEquity, priorInventory, priorReceivables
+
+Example shape (values illustrative):
+[{&quot;fiscalYear&quot;: 2025, &quot;periodEnd&quot;: &quot;2025-12-31&quot;, &quot;unitMultiplier&quot;: 1000000, &quot;revenue&quot;: 24.8, &quot;costOfGoodsSold&quot;: 15.7, &quot;ebitda&quot;: 5.2, &quot;operatingIncome&quot;: 4.3, &quot;depreciationAndAmortization&quot;: 0.9, &quot;netIncome&quot;: 3.1, &quot;currentAssets&quot;: 10.2, &quot;currentLiabilities&quot;: 5.4, &quot;inventory&quot;: 3.2, &quot;cash&quot;: 3.6, &quot;receivables&quot;: 3.4, &quot;totalAssets&quot;: 31.2, &quot;totalEquity&quot;: 15.8, &quot;totalDebt&quot;: 10.9, &quot;interestExpense&quot;: 0.85, &quot;principalPayments&quot;: 1.65, &quot;operatingCashFlow&quot;: 4.6, &quot;capitalExpenditures&quot;: 1.4, &quot;priorTotalAssets&quot;: 28.2, &quot;priorTotalEquity&quot;: 13.8, &quot;priorInventory&quot;: 2.9, &quot;priorReceivables&quot;: 3.1}, {&quot;fiscalYear&quot;: 2024, &quot;periodEnd&quot;: &quot;2024-12-31&quot;}]</content>
+        <inputs>
+            <apiName>rja_file</apiName>
+            <definition>SOBJECT://ContentDocument</definition>
+            <masterLabel>File</masterLabel>
+            <referenceName>Input.rja_file</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultVertexAIGemini35Flash</primaryModel>
+        <status>Published</status>
+        <templateFormat>Jinja</templateFormat>
+        <versionIdentifier>kOU5BK7DEG/YYzf4MX1EjLuZ95P+3M3MRaWSiI+C9vg=_1</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are an expert financial analyst AI agent. Extract the figures needed for financial spreading from the corporate annual report or financial statements in the attached file.
+
+File Input: {{Input.rja_file.Id}}
+
+### Instructions
+1. Locate the consolidated financial statements: statement of income, statement of financial position (balance sheet) and statement of cash flows.
+2. The file may cover several fiscal years (for example a current and a prior-year column, or a multi-year summary). Return ONE object per fiscal year, using the fiscal year as the separator between objects. Include every fiscal year for which an income statement or balance sheet figure is printed, newest first.
+3. Copy figures exactly as printed, in the statements&apos; own units. Do NOT convert currencies or do arithmetic. Report the printed scale once per fiscal year in &quot;unitMultiplier&quot;: 1 if figures are in units, 1000 if in thousands, 1000000 if in millions, 1000000000 if in billions.
+4. Costs, interest expense, capital expenditure and repayments are returned as positive numbers. Use null for any figure that is not printed and cannot be read from the file. Never invent a value.
+5. &quot;fiscalYear&quot; is the four-digit year of the period end (for example 2025). &quot;periodEnd&quot; is the period end date as YYYY-MM-DD, or null.
+6. Prior-balance fields (&quot;priorTotalAssets&quot;, &quot;priorTotalEquity&quot;, &quot;priorInventory&quot;, &quot;priorReceivables&quot;) are the opening balances, that is the same balance sheet items at the end of the previous fiscal year as printed in the comparative column. Use null if there is no comparative.
+7. &quot;totalDebt&quot; is all interest-bearing borrowings (current plus non-current, including lease liabilities if printed as borrowings). &quot;principalPayments&quot; is the repayment of borrowings in the cash flow statement.
+8. &quot;ebitda&quot; only if EBITDA (or Adjusted EBITDA) is printed; otherwise null.
+9. &quot;operatingIncome&quot; is operating profit / income from operations / EBIT as printed. If no such line exists, return null and instead return &quot;profitBeforeTax&quot; (income or loss before income taxes, as printed) and &quot;interestIncome&quot; (finance or interest income, positive) so EBIT can be derived.
+10. &quot;depreciationAndAmortization&quot; is depreciation plus amortization (and impairment if grouped with them) taken from the cash flow statement adjustments or the notes, as a positive number. Search the whole file for it; do not leave it null if it is printed anywhere.
+
+### Output
+Return ONLY a JSON array, no markdown, no code fences, no commentary. Each element has exactly these keys:
+fiscalYear, periodEnd, unitMultiplier, revenue, costOfGoodsSold, ebitda, operatingIncome, profitBeforeTax, interestIncome, depreciationAndAmortization, netIncome, currentAssets, currentLiabilities, inventory, cash, receivables, totalAssets, totalEquity, totalDebt, interestExpense, principalPayments, operatingCashFlow, capitalExpenditures, priorTotalAssets, priorTotalEquity, priorInventory, priorReceivables
+
+Example shape (values illustrative):
+[{&quot;fiscalYear&quot;: 2025, &quot;periodEnd&quot;: &quot;2025-12-31&quot;, &quot;unitMultiplier&quot;: 1000000, &quot;revenue&quot;: 24.8, &quot;costOfGoodsSold&quot;: 15.7, &quot;ebitda&quot;: 5.2, &quot;operatingIncome&quot;: 4.3, &quot;profitBeforeTax&quot;: 3.5, &quot;interestIncome&quot;: 0.05, &quot;depreciationAndAmortization&quot;: 0.9, &quot;netIncome&quot;: 3.1, &quot;currentAssets&quot;: 10.2, &quot;currentLiabilities&quot;: 5.4, &quot;inventory&quot;: 3.2, &quot;cash&quot;: 3.6, &quot;receivables&quot;: 3.4, &quot;totalAssets&quot;: 31.2, &quot;totalEquity&quot;: 15.8, &quot;totalDebt&quot;: 10.9, &quot;interestExpense&quot;: 0.85, &quot;principalPayments&quot;: 1.65, &quot;operatingCashFlow&quot;: 4.6, &quot;capitalExpenditures&quot;: 1.4, &quot;priorTotalAssets&quot;: 28.2, &quot;priorTotalEquity&quot;: 13.8, &quot;priorInventory&quot;: 2.9, &quot;priorReceivables&quot;: 3.1}, {&quot;fiscalYear&quot;: 2024, &quot;periodEnd&quot;: &quot;2024-12-31&quot;}]</content>
+        <inputs>
+            <apiName>rja_file</apiName>
+            <definition>SOBJECT://ContentDocument</definition>
+            <masterLabel>File</masterLabel>
+            <referenceName>Input.rja_file</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultVertexAIGemini35Flash</primaryModel>
+        <status>Published</status>
+        <templateFormat>Jinja</templateFormat>
+        <versionIdentifier>kOU5BK7DEG/YYzf4MX1EjLuZ95P+3M3MRaWSiI+C9vg=_2</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

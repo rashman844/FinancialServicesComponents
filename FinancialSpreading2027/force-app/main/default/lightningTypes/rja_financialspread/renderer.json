@@ -1,0 +1,18 @@
+{
+  "renderer": {
+    "componentOverrides": {
+      "$": {
+        "definition": "@widget/c/rja_financialspreadingwidget",
+        "attributes": {
+          "accountName": "{!$attrs.accountName}",
+          "message": "{!$attrs.message}",
+          "fiscalYear1": "{!$attrs.fiscalYear1}",
+          "fiscalYear2": "{!$attrs.fiscalYear2}",
+          "fiscalYear3": "{!$attrs.fiscalYear3}",
+          "metrics": "{!$attrs.metrics}",
+          "rows": "{!$attrs.rows}"
+        }
+      }
+    }
+  }
+}

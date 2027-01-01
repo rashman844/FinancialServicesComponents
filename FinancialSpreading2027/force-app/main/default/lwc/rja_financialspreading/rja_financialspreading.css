@@ -1,0 +1,9 @@
+/* SLDS utility classes and base Lightning components do the styling (see the markup).
+   Only what SLDS cannot express is custom: the metric grid follows the component's own
+   width (SLDS grid breakpoints follow the viewport), and numbers use tabular figures. */
+:host { display: block; }
+.spread { container-type: inline-size; }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--slds-g-spacing-3, 0.75rem); }
+@container (max-width: 46rem) { .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 22rem) { .metrics { grid-template-columns: minmax(0, 1fr); } }
+.number { white-space: nowrap; font-variant-numeric: tabular-nums; }

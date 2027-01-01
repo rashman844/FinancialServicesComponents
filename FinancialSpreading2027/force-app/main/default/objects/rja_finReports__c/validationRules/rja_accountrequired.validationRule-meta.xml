@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>rja_accountrequired</fullName>
+    <active>true</active>
+    <description>Every record must belong to an Account.</description>
+    <errorConditionFormula>ISBLANK(rja_account__c)</errorConditionFormula>
+    <errorDisplayField>rja_account__c</errorDisplayField>
+    <errorMessage>Account is required.</errorMessage>
+</ValidationRule>

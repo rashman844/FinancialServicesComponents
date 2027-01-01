@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomNotificationType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customNotifTypeName>Financial Report Extraction Failed</customNotifTypeName>
+    <description>Sent to system administrators when the Financial Report Extractor fails for an uploaded file.</description>
+    <desktop>true</desktop>
+    <masterLabel>Financial Report Extraction Failed</masterLabel>
+    <mobile>true</mobile>
+</CustomNotificationType>

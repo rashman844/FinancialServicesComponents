@@ -1,0 +1,661 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>rja_fs_title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Component title</shortDescription>
+        <value>Financial Spreading</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_subtitle</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Component subtitle</shortDescription>
+        <value>Compare financial performance across fiscal years.</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_default_eyebrow</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Eyebrow when no account name</shortDescription>
+        <value>FINANCIAL SPREADING</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_export</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Export button</shortDescription>
+        <value>Export CSV</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_export_help</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Export help</shortDescription>
+        <value>Downloads the key metrics and the ratio table for the fiscal years currently shown as a CSV file.</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_upload</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Upload button</shortDescription>
+        <value>Upload financial report</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_upload_help</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Upload help</shortDescription>
+        <value>Upload a PDF financial report. It is saved to this account’s Files, _FinRep is added to the file name and the figures for every fiscal year in it are extracted automatically.</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_upload_dest_record</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Upload destination</shortDescription>
+        <value>Reports are saved to Salesforce Files and linked to this record.</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_upload_dest_private</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Upload destination (no record)</shortDescription>
+        <value>Reports are saved to your private Salesforce Files.</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_upload_formats</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Upload formats</shortDescription>
+        <value>Accepted formats: PDF, Excel, and CSV.</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_upload_choose</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>File upload label</shortDescription>
+        <value>Choose financial report</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_upload_ok</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Upload success status</shortDescription>
+        <value>{0} saved to Salesforce Files. Values are being extracted; refresh the page shortly and the file will be listed under Source documents.</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_upload_err</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Upload rename error</shortDescription>
+        <value>The file was saved to Salesforce Files but could not be renamed with the _FinRep suffix.</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_nodata</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No data message</shortDescription>
+        <value>No active Financial Spreading Calculation records were found for this account.</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_error_load</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Load error</shortDescription>
+        <value>Unable to load financial spreading data.</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_keymetrics</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Key metrics heading</shortDescription>
+        <value>Key metrics</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_keymetrics_help</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Key metrics help</shortDescription>
+        <value>Headline figures for the newest selected fiscal year, compared with the previous active fiscal year.</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_fy_label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Selected fiscal year label</shortDescription>
+        <value>{0} fiscal year</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_no_year</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No year selected</shortDescription>
+        <value>No fiscal year selected</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_fy</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Short fiscal year</shortDescription>
+        <value>FY {0}</value>
+    </labels>
+    <labels>
+        <fullName>rja_metric_revenue</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Metric</shortDescription>
+        <value>Total Revenue</value>
+    </labels>
+    <labels>
+        <fullName>rja_metric_ebitda</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Metric</shortDescription>
+        <value>EBITDA Margin</value>
+    </labels>
+    <labels>
+        <fullName>rja_metric_current</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Metric</shortDescription>
+        <value>Current Ratio</value>
+    </labels>
+    <labels>
+        <fullName>rja_metric_dscr</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Metric</shortDescription>
+        <value>Debt Service Coverage</value>
+    </labels>
+    <labels>
+        <fullName>rja_trend_none</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Trend</shortDescription>
+        <value>No prior year</value>
+    </labels>
+    <labels>
+        <fullName>rja_trend_select</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Trend</shortDescription>
+        <value>Select a fiscal year</value>
+    </labels>
+    <labels>
+        <fullName>rja_trend_vs</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Trend text</shortDescription>
+        <value>{0} vs. FY {1}</value>
+    </labels>
+    <labels>
+        <fullName>rja_trend_card_aria</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Metric card accessible name</shortDescription>
+        <value>{0}: {1}, {2}</value>
+    </labels>
+    <labels>
+        <fullName>rja_unit_pp</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Percentage points</shortDescription>
+        <value>pp</value>
+    </labels>
+    <labels>
+        <fullName>rja_unit_days</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Days unit</shortDescription>
+        <value>days</value>
+    </labels>
+    <labels>
+        <fullName>rja_unit_k</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Thousand suffix</shortDescription>
+        <value>K</value>
+    </labels>
+    <labels>
+        <fullName>rja_unit_m</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Million suffix</shortDescription>
+        <value>M</value>
+    </labels>
+    <labels>
+        <fullName>rja_unit_b</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Billion suffix</shortDescription>
+        <value>B</value>
+    </labels>
+    <labels>
+        <fullName>rja_unit_t</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Trillion suffix</shortDescription>
+        <value>T</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_ratios</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratios heading</shortDescription>
+        <value>Financial ratios</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_ratios_help</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratios help</shortDescription>
+        <value>Ratios calculated from the financial reports for each active fiscal year. The badge compares each value with the industry average: above, at or below.</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_ratios_sub</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratios subtitle</shortDescription>
+        <value>Annual performance against industry benchmarks.</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_fiscalyears</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Fiscal years control label</shortDescription>
+        <value>Fiscal years</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_fiscalyears_help</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Fiscal years help</shortDescription>
+        <value>Select which fiscal years appear as columns. Only active calculation records are listed.</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_year_aria</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Year toggle accessible name</shortDescription>
+        <value>Fiscal year {0}</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_legend</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Legend</shortDescription>
+        <value>Industry average comparison legend</value>
+    </labels>
+    <labels>
+        <fullName>rja_cmp_above</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Comparison</shortDescription>
+        <value>Above average</value>
+    </labels>
+    <labels>
+        <fullName>rja_cmp_equal</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Comparison</shortDescription>
+        <value>At average</value>
+    </labels>
+    <labels>
+        <fullName>rja_cmp_below</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Comparison</shortDescription>
+        <value>Below average</value>
+    </labels>
+    <labels>
+        <fullName>rja_cmp_unavailable</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Comparison</shortDescription>
+        <value>Comparison unavailable</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_col_ratio</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Column</shortDescription>
+        <value>Financial ratio</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_col_benchmark</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Column</shortDescription>
+        <value>Industry avg.</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_col_section</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CSV column</shortDescription>
+        <value>Section</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_col_value</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CSV column</shortDescription>
+        <value>Value</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_col_trend</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CSV column</shortDescription>
+        <value>Trend</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_table_caption</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Table caption</shortDescription>
+        <value>Financial ratios by section, industry average, and selected fiscal years</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_table_region</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Table region name</shortDescription>
+        <value>Financial ratio comparison table</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_section_aria</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Section toggle accessible name</shortDescription>
+        <value>{0}, {1} ratios</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_expand_all</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Expand all</shortDescription>
+        <value>Expand all sections</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_collapse_all</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Collapse all</shortDescription>
+        <value>Collapse all sections</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_footer</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Footer</shortDescription>
+        <value>Industry averages are maintained in the Industry Average custom metadata type.</value>
+    </labels>
+    <labels>
+        <fullName>rja_section_profitability</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Section</shortDescription>
+        <value>Profitability</value>
+    </labels>
+    <labels>
+        <fullName>rja_section_liquidity</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Section</shortDescription>
+        <value>Liquidity</value>
+    </labels>
+    <labels>
+        <fullName>rja_section_leverage</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Section</shortDescription>
+        <value>Leverage &amp; Coverage</value>
+    </labels>
+    <labels>
+        <fullName>rja_section_efficiency</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Section</shortDescription>
+        <value>Operating Efficiency</value>
+    </labels>
+    <labels>
+        <fullName>rja_section_cashflow</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Section</shortDescription>
+        <value>Cash Flow</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_gross</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Gross Profit Margin</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_ebitda</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>EBITDA Margin</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_operating</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Operating Margin</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_net</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Net Profit Margin</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_roa</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Return on Assets (ROA)</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_roe</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Return on Equity (ROE)</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_current</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Current Ratio</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_quick</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Quick Ratio</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_cash</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Cash Ratio</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_workingcapital</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Net Working Capital / Revenue</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_de</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Debt / Equity</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_da</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Debt / Assets</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_debtebitda</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Debt / EBITDA</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_interest</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Interest Coverage (EBIT / Interest)</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_dscr</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Debt Service Coverage (EBITDA / Debt Service)</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_assets</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Asset Turnover</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_inv</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Inventory Turnover</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_invdays</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Days Inventory Outstanding</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_dso</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Days Sales Outstanding</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_ocf</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Operating Cash Flow Margin</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_fcf</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Free Cash Flow Margin</value>
+    </labels>
+    <labels>
+        <fullName>rja_ratio_ocfdebt</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ratio</shortDescription>
+        <value>Operating Cash Flow / Debt</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_sources</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Source heading</shortDescription>
+        <value>Source documents</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_sources_help</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sources help</shortDescription>
+        <value>The uploaded financial report files the fiscal-year values were extracted from.</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_sources_desc</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sources description</shortDescription>
+        <value>Financial report files the fiscal-year values were extracted from.</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_sources_none</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No sources</shortDescription>
+        <value>No source files recorded yet. Upload a financial report and the values extracted from it will be linked here.</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_open_file</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Open file</shortDescription>
+        <value>Open file</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_open_file_aria</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Open file accessible name</shortDescription>
+        <value>Open {0}</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_uploaded</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Uploaded date</shortDescription>
+        <value>Uploaded {0}</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_file_icon</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>File icon text</shortDescription>
+        <value>PDF file</value>
+    </labels>
+    <labels>
+        <fullName>rja_fs_help</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Help icon text</shortDescription>
+        <value>Help</value>
+    </labels>
+    <labels>
+        <fullName>rja_notif_title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Admin notification title</shortDescription>
+        <value>Financial report extraction failed</value>
+    </labels>
+    <labels>
+        <fullName>rja_notif_body</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Admin notification body</shortDescription>
+        <value>Extraction of file {0} failed: {1}</value>
+    </labels>
+</CustomLabels>

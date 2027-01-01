@@ -1,0 +1,69 @@
+{
+  "title": "Financial Spreading",
+  "type": "object",
+  "properties": {
+    "attributes": {
+      "lightning:type": "lightning__objectType",
+      "properties": {
+        "accountName": {
+          "lightning:type": "lightning__textType"
+        },
+        "message": {
+          "lightning:type": "lightning__textType"
+        },
+        "fiscalYear1": {
+          "lightning:type": "lightning__textType"
+        },
+        "fiscalYear2": {
+          "lightning:type": "lightning__textType"
+        },
+        "fiscalYear3": {
+          "lightning:type": "lightning__textType"
+        },
+        "metrics": {
+          "lightning:type": "lightning__listType",
+          "items": {
+            "lightning:type": "lightning__objectType",
+            "properties": {
+              "label": {
+                "lightning:type": "lightning__textType"
+              },
+              "value": {
+                "lightning:type": "lightning__textType"
+              },
+              "trend": {
+                "lightning:type": "lightning__textType"
+              }
+            }
+          }
+        },
+        "rows": {
+          "lightning:type": "lightning__listType",
+          "items": {
+            "lightning:type": "lightning__objectType",
+            "properties": {
+              "section": {
+                "lightning:type": "lightning__textType"
+              },
+              "ratio": {
+                "lightning:type": "lightning__textType"
+              },
+              "benchmark": {
+                "lightning:type": "lightning__textType"
+              },
+              "year1": {
+                "lightning:type": "lightning__textType"
+              },
+              "year2": {
+                "lightning:type": "lightning__textType"
+              },
+              "year3": {
+                "lightning:type": "lightning__textType"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

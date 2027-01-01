@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>rja_active__c</fullName>
+    <label>Active</label>
+    <description>Only active records appear as fiscal-year buttons in the Financial Spreading component.</description>
+    <defaultValue>true</defaultValue>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>rja_risklikelihood__c</fullName>
+    <label>Risk Likelihood</label>
+    <description>Risk Likelihood used by the Financial Risk Rating solution.</description>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>-</fullName>
+                <default>true</default>
+                <label>-</label>
+            </value>
+            <value>
+                <fullName>Frequent</fullName>
+                <default>false</default>
+                <label>Frequent</label>
+            </value>
+            <value>
+                <fullName>Likely</fullName>
+                <default>false</default>
+                <label>Likely</label>
+            </value>
+            <value>
+                <fullName>Possible</fullName>
+                <default>false</default>
+                <label>Possible</label>
+            </value>
+            <value>
+                <fullName>Unlikely</fullName>
+                <default>false</default>
+                <label>Unlikely</label>
+            </value>
+            <value>
+                <fullName>Rare</fullName>
+                <default>false</default>
+                <label>Rare</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

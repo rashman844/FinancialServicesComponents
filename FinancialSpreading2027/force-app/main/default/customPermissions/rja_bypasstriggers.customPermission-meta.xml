@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Skips the Financial Report trigger logic (validation of duplicate fiscal years and calculation sync), e.g. for data loads.</description>
+    <isLicensed>false</isLicensed>
+    <label>Bypass Financial Spreading Triggers</label>
+</CustomPermission>
